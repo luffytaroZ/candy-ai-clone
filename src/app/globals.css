@@ -1,0 +1,15 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap");
+
+:root { color-scheme: dark; --bg: #0d0a0f; --panel: #171219; --panel-2: #201920; --pink: #f53b70; --pink-dark: #9f284a; --text: #fff; --muted: #aeaeae; }
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: "Poppins", sans-serif; }
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+.app-shell { min-height: 100vh; }
+.page-main { min-width: 0; }
+.homepage-heading { margin: 0; padding: 18px 28px 10px; font-size: 20px; line-height: 24px; }
+.pink { color: var(--pink); }
+@media (min-width: 768px) { .page-main { margin-left: 80px; } }
+

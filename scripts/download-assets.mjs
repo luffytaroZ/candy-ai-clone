@@ -1,0 +1,28 @@
+import { mkdir, writeFile } from "node:fs/promises";
+
+const files = {
+  "hero-1.webp": "https://cdn.candy.ai/cdn-cgi/image/format=webp,quality=82,width=1920/homepage_slides/uploads/6cc11f8d-cb7a-4d98-b091-f091bfa6cb87",
+  "hero-2.webp": "https://cdn.candy.ai/cdn-cgi/image/format=webp,quality=82,width=1920/homepage_slides/uploads/559594e2-376d-44c0-b0ec-97c37882733b",
+  "hero-3.webp": "https://cdn.candy.ai/cdn-cgi/image/format=webp,quality=82,width=1920/homepage_slides/uploads/c763a981-dd8b-4d3e-be0c-fd6ad40b8954",
+  "hero-4.webp": "https://cdn.candy.ai/cdn-cgi/image/format=webp,quality=82,width=1920/homepage_slides/uploads/6dac359d-b0ab-4a5e-9293-a98bf35ea2c2",
+  "hero-5.webp": "https://cdn.candy.ai/cdn-cgi/image/format=webp,quality=82,width=1920/homepage_slides/uploads/3e071803-821f-4b7a-94c8-1a5ce64923c0",
+  "hero-6.webp": "https://cdn.candy.ai/cdn-cgi/image/format=webp,quality=82,width=1920/homepage_slides/uploads/fef37671-2da3-45ed-9f52-51480dba8309",
+  "lana-rhoades.webp": "https://cdn.candy.ai/755913357-d8d10221-a007-417d-a0e5-8e5245519c2d-360x600-webp90",
+  "lena-paul.webp": "https://cdn.candy.ai/764892700-69ce4705-91a8-4db1-9d25-1cec0037a10e-360x600-webp90",
+  "rhona.webp": "https://cdn.candy.ai/765869141-94469a71-00dc-446b-8302-025c2cb62684-360x600-webp90",
+  "rosalind.webp": "https://cdn.candy.ai/765868183-e74604a1-42fd-4a3a-a060-df94c1be2c50-360x600-webp90",
+  "hikari.webp": "https://cdn.candy.ai/764720020-77ea6de1-e7f1-4446-abf9-619ac1aa4f64-360x600-webp90",
+  "kara.webp": "https://cdn.candy.ai/734020382-64fe6a43-c004-498d-8e0c-287f0caf280f-360x600-webp90",
+  "diana.webp": "https://cdn.candy.ai/576878799-34090a4c-85a1-4508-ad47-6ca51f354c05-360x600-webp90",
+  "sofia.webp": "https://cdn.candy.ai/329909794-51ca039d-7294-4bd8-b94b-cca92393786b-360x600-webp90",
+  "yesi.webp": "https://cdn.candy.ai/749832144-2aa0494a-4db5-4e95-9e3c-8b454071a6fc-360x600-webp90",
+};
+
+await mkdir("public/media", { recursive: true });
+for (const [name, url] of Object.entries(files)) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${name}: ${response.status}`);
+  await writeFile(`public/media/${name}`, Buffer.from(await response.arrayBuffer()));
+  console.log(`downloaded ${name}`);
+}
+
