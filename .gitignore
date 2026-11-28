@@ -8,4 +8,6 @@ coverage/
 work/
 outputs/
 *.log
+*.tsbuildinfo
+
 
