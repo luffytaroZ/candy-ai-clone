@@ -1,15 +1,21 @@
 "use client";
 
 import { ArrowRight, Heart, LockKey, MagnifyingGlass, Sparkle, X } from "@phosphor-icons/react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { characters, filters } from "@/data/site-data";
 
-const filterKeys: Record<string, string> = { "18-21": "teen", "Private Content": "private" };
+const filterKeys: Record<string, string> = { "Private Content": "private" };
 
 export function CharacterGallery() {
   const [query, setQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState("All");
   const [modalOpen, setModalOpen] = useState(false);
+
+  useEffect(() => {
+    const open = () => setModalOpen(true);
+    window.addEventListener("candy:signup", open);
+    return () => window.removeEventListener("candy:signup", open);
+  }, []);
 
   const visible = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -17,7 +23,7 @@ export function CharacterGallery() {
     if (filter === "private") return [];
     return characters.filter((character) => {
       const searchMatch = !normalizedQuery || `${character.name} ${character.description}`.toLowerCase().includes(normalizedQuery);
-      const filterMatch = filter === "all" || character.tags.includes(filter);
+      const filterMatch = filter === "all" || (activeFilter === "18-21" ? Boolean(character.age && character.age >= 18 && character.age <= 21) : character.tags.includes(filter));
       return searchMatch && filterMatch;
     });
   }, [activeFilter, query]);
@@ -47,7 +53,13 @@ export function CharacterGallery() {
               type="button"
               key={filter}
               aria-pressed={activeFilter === filter}
-              onClick={() => setActiveFilter(filter)}
+              onClick={() => {
+                if (filter === "Private Content") {
+                  setModalOpen(true);
+                  return;
+                }
+                setActiveFilter(filter);
+              }}
               className={activeFilter === filter ? "active" : ""}
             >
               {filter === "Private Content" && <LockKey size={16} weight="fill" />}
@@ -89,8 +101,8 @@ export function CharacterGallery() {
             <div className="modal-heart"><Heart size={31} weight="fill" /></div>
             <h2 id="guest-title">Meet your perfect AI</h2>
             <p>Create a free account to start chatting, make images, and build your own companion.</p>
-            <button className="signup-button" type="button">Create free account</button>
-            <button className="login-button" type="button">I already have an account</button>
+            <a className="signup-button" href="https://candy.ai/users/sign_up">Create free account</a>
+            <a className="login-button" href="https://candy.ai/users/sign_in">I already have an account</a>
           </section>
         </div>
       )}

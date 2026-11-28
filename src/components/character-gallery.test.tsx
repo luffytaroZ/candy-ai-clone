@@ -32,3 +32,23 @@ test("shows a clear message for an empty search", async () => {
   expect(screen.getByText("No characters found")).toBeInTheDocument();
 });
 
+test("keeps the 18 to 21 filter inside its age range", async () => {
+  const user = userEvent.setup();
+  render(<CharacterGallery />);
+
+  await user.click(screen.getByRole("button", { name: "18-21" }));
+
+  expect(screen.getByRole("article", { name: /Lana Rhoades, 19/ })).toBeInTheDocument();
+  expect(screen.getByRole("article", { name: /Hikari, 21/ })).toBeInTheDocument();
+  expect(screen.queryByRole("article", { name: /Yesi, 22/ })).not.toBeInTheDocument();
+});
+
+test("opens registration for private content", async () => {
+  const user = userEvent.setup();
+  render(<CharacterGallery />);
+
+  await user.click(screen.getByRole("button", { name: "Private Content" }));
+
+  expect(screen.getByRole("dialog", { name: "Meet your perfect AI" })).toBeInTheDocument();
+});
+

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { FaqSection } from "./content-sections";
+import { FaqSection, JoinBanner } from "./content-sections";
 
 test("opens and closes an FAQ answer", async () => {
   const user = userEvent.setup();
@@ -10,9 +10,21 @@ test("opens and closes an FAQ answer", async () => {
   expect(question).toHaveAttribute("aria-expanded", "false");
   await user.click(question);
   expect(question).toHaveAttribute("aria-expanded", "true");
-  expect(screen.getByText(/AI companion app that lets you create/i)).toBeVisible();
+  expect(screen.getByText(/best AI girlfriend app, letting you create/i)).toBeVisible();
 
   await user.click(question);
   expect(question).toHaveAttribute("aria-expanded", "false");
+});
+
+test("opens registration from the join banner", async () => {
+  const user = userEvent.setup();
+  const handler = vi.fn();
+  window.addEventListener("candy:signup", handler);
+  render(<JoinBanner />);
+
+  await user.click(screen.getByRole("button", { name: "Create my AI" }));
+
+  expect(handler).toHaveBeenCalledOnce();
+  window.removeEventListener("candy:signup", handler);
 });
 

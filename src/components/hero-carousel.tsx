@@ -4,12 +4,14 @@ import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 import { heroSlides } from "@/data/site-data";
 
+const openSignup = () => window.dispatchEvent(new Event("candy:signup"));
+
 export function HeroCarousel() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => setActive((value) => (value + 1) % heroSlides.length), 6000);
     return () => window.clearInterval(timer);
   }, [paused]);
@@ -30,15 +32,15 @@ export function HeroCarousel() {
       {heroSlides.map((item, index) => (
         <div className={`hero-slide ${active === index ? "active" : ""}`} aria-hidden={active !== index} key={item.image}>
           {/* Plain img keeps the original crop rules exact at every breakpoint. */}
-          <img src={item.image} alt="" className="hero-background" />
+          <img src={item.image} alt="" className="hero-background" loading={index === 0 ? "eager" : "lazy"} />
         </div>
       ))}
       <div className="hero-scrim" />
       <div className="hero-content" aria-live="polite">
-        {slide.eyebrow && <p className="hero-eyebrow">{slide.eyebrow}</p>}
-        <h2>{slide.title}</h2>
+        <h2 className="sr-only">{slide.title}</h2>
+        <img className="hero-wordmark" src={slide.wordmark} alt="" />
         {slide.subtitle && <p className="hero-subtitle">{slide.subtitle}</p>}
-        <button className="hero-cta" type="button">{slide.cta}</button>
+        <button className="hero-cta" type="button" onClick={openSignup}>{slide.cta}</button>
       </div>
       <button type="button" className="hero-arrow previous" aria-label="Previous banner" onClick={previous}><CaretLeft size={30} weight="bold" /></button>
       <button type="button" className="hero-arrow next" aria-label="Next banner" onClick={next}><CaretRight size={30} weight="bold" /></button>
