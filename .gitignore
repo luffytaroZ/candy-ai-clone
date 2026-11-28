@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.vercel/
+coverage/
+.superpowers/
+.env*
+!.env.example
+work/
+outputs/
+*.log
+
