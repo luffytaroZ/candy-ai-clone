@@ -1,3 +1,4 @@
+import { CharacterGallery } from "@/components/character-gallery";
 import { HeroCarousel } from "@/components/hero-carousel";
 import { Navigation } from "@/components/navigation";
 
@@ -7,7 +8,7 @@ export default function Home() {
       <Navigation />
       <section className="page-main">
         <HeroCarousel />
-        <h1 className="homepage-heading"><span className="pink">Explore</span> Featured Characters</h1>
+        <CharacterGallery />
       </section>
     </main>
   );
