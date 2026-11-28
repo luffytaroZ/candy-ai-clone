@@ -1,6 +1,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 
 const files = {
+  "favicon.png": "https://candy.ai/assets/pwa/icons/apple/Icon-App-60x60@3x-010de2e7f02801c7ffc9aef0b5e99559465237d6a1c0a88067e95a6d6970aa4e.png",
+  "og-candy.png": "https://candy.ai/assets/logos/social_sharing_1200X630-dc5e40669a70a12c1f6a549ddf5fc46f68c903832665b87565209ccaed673756.png",
   "hero-1.webp": "https://cdn.candy.ai/cdn-cgi/image/format=webp,quality=82,width=1920/homepage_slides/uploads/6cc11f8d-cb7a-4d98-b091-f091bfa6cb87",
   "hero-2.webp": "https://cdn.candy.ai/cdn-cgi/image/format=webp,quality=82,width=1920/homepage_slides/uploads/559594e2-376d-44c0-b0ec-97c37882733b",
   "hero-3.webp": "https://cdn.candy.ai/cdn-cgi/image/format=webp,quality=82,width=1920/homepage_slides/uploads/c763a981-dd8b-4d3e-be0c-fd6ad40b8954",
